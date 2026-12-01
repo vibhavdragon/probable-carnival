@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Muth Monsters - Endless Stick Shooter</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="bg-doodle-canvas" aria-hidden="true"></canvas>
+    <!-- Loading Screen -->
+    <section id="screen-loading" class="screen active">
+      <div class="loading-box">
+        <div class="loading-title">LOADING...</div>
+        <div class="loading-track">
+          <div id="loading-fill" class="loading-fill"></div>
+        </div>
+        <div id="loading-pct" class="loading-pct">0%</div>
+      </div>
+    </section>
+
+    <!-- Main Menu Screen -->
+    <section id="screen-menu" class="screen">
+      <div class="menu-top-bar">
+        <div class="menu-status-pill">
+          <span>🌙</span>
+          <span>3 AM EDITION</span>
+          <span class="menu-pill-dot">&bull;</span>
+          <span>💀 <strong id="menu-total-kills">0</strong></span>
+        </div>
+
+        <div class="menu-top-actions">
+          <button id="btn-settings" class="settings-icon-btn" type="button" aria-label="Open Settings">⚙️</button>
+          <button id="btn-theme-toggle" class="theme-toggle-btn" type="button" aria-label="Toggle Dark or Light Mode">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-inner">
+        <div class="menu-stage-wrap">
+          <canvas id="menu-canvas"></canvas>
+        </div>
+
+        <h1 class="brand-title">Muth Monsters</h1>
+        <p class="brand-subtitle">ENDLESS STICK SHOOTER</p>
+
+        <div id="menu-best-badge" class="menu-best-badge">
+          <span>🏆</span>
+          <span>BEST SCORE: <strong id="menu-best-score">0</strong></span>
+        </div>
+
+        <button id="btn-play" class="pill-btn btn-yellow btn-play" type="button">
+          <span class="play-tri">▶</span>
+          <span class="btn-script">Chalo Mare</span>
+        </button>
+
+        <button id="btn-scoreboard" class="pill-btn btn-black btn-scoreboard" type="button">
+          <span>🏆</span>
+          <span class="btn-script">SCOREBOARD</span>
+        </button>
+
+        <div class="instructions-card">
+          <div class="inst-row">
+            <span class="inst-emoji">🏹</span>
+            <span>Bottom pe DRAG kro &rarr; charge &amp; aim</span>
+          </div>
+          <div class="inst-row">
+            <span class="inst-emoji">🔥</span>
+            <span>Haath RELEASE kro &rarr; LASER fire!</span>
+          </div>
+          <div class="inst-row">
+            <span class="inst-emoji">🦟</span>
+            <span>Machar se bacho (3 Hearts) &amp; Cooldown dekho</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mode Selection Screen -->
+    <section id="screen-modes" class="screen">
+      <div class="select-header">
+        <button id="btn-modes-back" class="back-circle-btn" type="button" aria-label="Back to Home">&larr;</button>
+        <div class="select-title-wrap">
+          <div class="select-step-title">Choose Game Mode</div>
+          <div class="select-step-sub">Choose a mode &amp; pick your shooter</div>
+        </div>
+        <div class="select-step-spacer"></div>
+      </div>
+
+      <div id="modes-grid" class="modes-grid"></div>
+    </section>
+
+    <!-- 3-Step Character Selection Screen -->
+    <section id="screen-select" class="screen">
+      <div class="select-header">
+        <button id="btn-select-back" class="back-circle-btn" type="button" aria-label="Back">&larr;</button>
+        <div class="select-title-wrap">
+          <div id="select-step-title" class="select-step-title">Choose Shooter</div>
+          <div id="select-step-sub" class="select-step-sub">Bed pe let ke laser maarega</div>
+        </div>
+        <div class="select-step-spacer"></div>
+      </div>
+
+      <div class="step-pills">
+        <div class="step-pill active" data-step="0">
+          <img id="step-thumb-0" class="step-thumb hidden" alt="" />
+          <span>1. Shooter</span>
+        </div>
+        <div class="step-pill" data-step="1">
+          <img id="step-thumb-1" class="step-thumb hidden" alt="" />
+          <span>2. Machar 1</span>
+        </div>
+        <div class="step-pill" data-step="2">
+          <img id="step-thumb-2" class="step-thumb hidden" alt="" />
+          <span>3. Machar 2</span>
+        </div>
+      </div>
+
+      <label id="powers-toggle-wrap" class="powers-toggle-bar" for="toggle-powers">
+        <div class="powers-toggle-text">
+          <div class="powers-toggle-title">⚡ Powers &amp; Custom Lasers</div>
+          <div class="powers-toggle-sub">OFF = Classic laser only</div>
+        </div>
+        <span class="powers-switch">
+          <input id="toggle-powers" type="checkbox" aria-label="Toggle Powers and Custom Lasers" />
+          <span class="powers-slider"></span>
+        </span>
+      </label>
+
+      <div id="select-spotlight" class="select-spotlight">
+        <div class="spotlight-avatar-wrap">
+          <img id="spotlight-img" alt="Selected character" />
+        </div>
+        <div class="spotlight-info">
+          <div id="spotlight-name" class="spotlight-name">Character</div>
+          <div class="spotlight-khubi-label">KHUBI</div>
+          <div id="spotlight-khubi" class="spotlight-khubi">Specification</div>
+          <div id="spotlight-perk" class="spotlight-perk">Perk</div>
+          <div id="spotlight-laser" class="spotlight-kit-line hidden"></div>
+          <div id="spotlight-ult" class="spotlight-kit-line ult hidden"></div>
+        </div>
+      </div>
+
+      <div id="select-grid" class="select-grid"></div>
+
+      <div class="select-footer">
+        <button id="btn-select-next" class="pill-btn btn-yellow btn-select-confirm" type="button">
+          <span id="select-next-label" class="btn-script">NEXT: MACHAR 1 &rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Gameplay Screen -->
+    <section id="screen-game" class="screen">
+      <canvas id="game-canvas"></canvas>
+      <div id="damage-flash" class="damage-flash"></div>
+      <div id="ult-flash" class="ult-flash"></div>
+      <div id="ult-rage-edge" class="ult-rage-edge hidden"></div>
+
+      <div class="hud-top">
+        <div id="sleep-meter-wrap" class="sleep-meter-wrap" aria-label="Sleep Meter">
+          <div class="sleep-hearts" id="sleep-hearts">
+            <span class="heart-icon" data-heart="0">❤️</span>
+            <span class="heart-icon" data-heart="1">❤️</span>
+            <span class="heart-icon" data-heart="2">❤️</span>
+          </div>
+          <div class="sleep-label">SLEEP METER</div>
+        </div>
+
+        <div id="swarm-timer-wrap" class="swarm-timer-wrap hidden" aria-label="Time Remaining">
+          <div id="swarm-timer-val" class="swarm-timer-val">60s</div>
+          <div class="sleep-label">TIME LEFT</div>
+        </div>
+
+        <div class="hud-score-wrap">
+          <div id="hud-mode-badge" class="hud-mode-badge">Classic Mode</div>
+          <div id="hud-kills" class="hud-kills">0</div>
+          <div class="hud-label">SCORE</div>
+          <div class="hud-best-line">BEST: <span id="hud-best">0</span></div>
+          <div id="hud-combo" class="hud-combo hidden">2x COMBO</div>
+        </div>
+
+        <button id="btn-pause" class="pause-btn" type="button" aria-label="Pause Game">
+          <span class="pause-bars"><span></span><span></span></span>
+        </button>
+      </div>
+
+      <div id="stealth-banner" class="stealth-banner hidden">⚠️ DOOR CREAKING... MUMMY COMING!</div>
+      <div id="room-event-banner" class="room-event-banner hidden"></div>
+
+      <div id="boss-hud" class="boss-hud hidden">
+        <div class="boss-hud-row">
+          <span id="boss-name" class="boss-name">6:00 AM Alarm Clock</span>
+          <span id="boss-hp-text" class="boss-hp-text">10 / 10</span>
+        </div>
+        <div class="boss-hp-track">
+          <div id="boss-hp-fill" class="boss-hp-fill"></div>
+        </div>
+      </div>
+
+      <div id="aim-hint" class="aim-hint">DRAG BOTTOM TO CHARGE &nbsp;&bull;&nbsp; RELEASE TO FIRE</div>
+
+      <div id="split-hud" class="split-hud hidden">
+        <div id="split-p2-pill" class="split-score-pill p2">P2: <strong id="split-p2-score">0</strong></div>
+        <div id="split-timer-pill" class="split-timer-pill">⏱️ 60s</div>
+        <div id="split-p1-pill" class="split-score-pill p1">P1: <strong id="split-p1-score">0</strong></div>
+      </div>
+
+      <div id="chai-buff-pill" class="chai-buff-pill hidden">☕ 2x SPEED 5.0s</div>
+
+      <div id="panic-hud" class="panic-hud hidden">
+        <button id="btn-kurama-panic" class="panic-btn" type="button" aria-label="Call Kurama Emergency Carry">
+          <span id="panic-btn-title" class="panic-btn-title">🆘 KURAMA BACHA LE FRAUD! 💀</span>
+          <span id="panic-btn-sub" class="panic-btn-sub">5-Min Hero out of juice — tap to beg 🦊</span>
+        </button>
+      </div>
+
+      <div id="kurama-freeze-overlay" class="kurama-freeze-overlay hidden" aria-hidden="true">
+        <div class="kurama-freeze-card">
+          <img src="./assets/memes/kurama_meme.jpg" alt="Kurama shocked at 5-Min Hero" />
+          <div id="kurama-freeze-roast" class="kurama-freeze-roast">KURAMA: YE KYA 5-MIN BAKCHODI HAI?! 💀</div>
+        </div>
+      </div>
+
+      <div id="ult-hud" class="ult-hud">
+        <div id="ult-active-bar" class="ult-active-bar hidden">
+          <div class="ult-active-row">
+            <span id="ult-active-label" class="ult-active-label">⚡ ACTIVE</span>
+            <span id="ult-active-secs" class="ult-active-secs">5.0s</span>
+          </div>
+          <div class="ult-active-track">
+            <div id="ult-active-fill" class="ult-active-fill"></div>
+          </div>
+        </div>
+
+        <button id="btn-ult" class="ult-btn" type="button" aria-label="Activate Ultimate Skill">
+          <div class="ult-btn-top">
+            <span id="ult-btn-label" class="ult-btn-label">⚡ ULT</span>
+            <span id="ult-btn-pct" class="ult-btn-pct">0%</span>
+          </div>
+          <div class="ult-charge-track">
+            <div id="ult-charge-fill" class="ult-charge-fill"></div>
+          </div>
+        </button>
+      </div>
+
+      <div id="meme-reaction-toast" class="meme-reaction-toast hidden" aria-hidden="true">
+        <img id="meme-toast-img" class="meme-toast-img" src="./assets/memes/kurama_meme.jpg" alt="" />
+        <div id="meme-toast-text" class="meme-toast-text"></div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <div id="overlay-pause" class="overlay hidden">
+      <div class="pause-panel">
+        <div class="pause-header">
+          <div class="pause-icon-orange">
+            <span></span><span></span>
+          </div>
+          <div class="pause-title">PAUSED</div>
+        </div>
+
+        <button id="btn-resume" class="pill-btn btn-yellow btn-modal" type="button">
+          <span class="play-tri">▶</span>
+          <span class="btn-script">RESUME</span>
+        </button>
+
+        <button id="btn-main-menu" class="pill-btn btn-black btn-modal" type="button">
+          <span class="home-ico">🏠</span>
+          <span class="btn-script">MAIN MENU</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Milestone Popup ("So Jaa Bhai") -->
+    <div id="overlay-milestone" class="overlay hidden">
+      <div class="milestone-panel">
+        <div class="milestone-card">
+          <canvas id="milestone-canvas"></canvas>
+        </div>
+
+        <button id="btn-sleep-ok" class="pill-btn btn-red btn-milestone" type="button">
+          <span class="btn-script">Ok Sota Hon</span>
+        </button>
+
+        <button id="btn-sleep-no" class="pill-btn btn-green btn-milestone" type="button">
+          <span class="btn-script">Nhi Sona!</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="overlay-gameover" class="overlay hidden">
+      <div class="gameover-panel">
+        <div id="gameover-mode-name" class="gameover-mode-badge">Classic Mode</div>
+        <div id="gameover-title" class="gameover-title">NEEND KHARAB! 💀</div>
+        <div id="gameover-killer-card" class="gameover-killer-card">
+          <img id="gameover-killer-img" class="gameover-killer-img" alt="Killer machar" />
+          <div id="gameover-killer-text" class="gameover-killer-text">Killed by Machar 😭</div>
+        </div>
+
+        <div id="gameover-meme-wrap" class="gameover-meme-wrap hidden">
+          <img id="gameover-meme-img" class="gameover-meme-img" src="./assets/memes/kurama_meme.jpg" alt="Kurama reaction meme" />
+          <div id="gameover-meme-caption" class="gameover-meme-caption"></div>
+        </div>
+
+        <div class="gameover-scores">
+          <div class="gameover-score-box">
+            <div class="gameover-score-label">SCORE</div>
+            <div id="gameover-score" class="gameover-score-val">0</div>
+          </div>
+          <div class="gameover-score-box best">
+            <div class="gameover-score-label">MODE BEST</div>
+            <div id="gameover-best" class="gameover-score-val">0</div>
+          </div>
+        </div>
+        <div id="gameover-new-best" class="gameover-new-best hidden">🎉 NEW HIGH SCORE!</div>
+
+        <button id="btn-play-again" class="pill-btn btn-yellow btn-modal" type="button">
+          <span class="play-tri">▶</span>
+          <span class="btn-script">PLAY AGAIN</span>
+        </button>
+
+        <div class="gameover-secondary-row">
+          <button id="btn-change-mode" class="pill-btn btn-black btn-modal-half" type="button">
+            <span class="home-ico">🎮</span>
+            <span class="btn-script">CHANGE MODE</span>
+          </button>
+
+          <button id="btn-change-chars" class="pill-btn btn-black btn-modal-half" type="button">
+            <span class="home-ico">🎭</span>
+            <span class="btn-script">CHARACTERS</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pass & Play Handoff Overlay -->
+    <div id="overlay-handoff" class="overlay hidden">
+      <div class="gameover-panel handoff-panel">
+        <div class="gameover-mode-badge">📱 PASS &amp; PLAY (1V1)</div>
+        <div class="gameover-title">PLAYER 1 DONE! ⏱️</div>
+        <div id="handoff-p1-card" class="gameover-killer-card">
+          <img id="handoff-p1-img" class="gameover-killer-img" alt="Player 1 Shooter" />
+          <div class="gameover-killer-text">
+            <div id="handoff-p1-name">Player 1</div>
+            <div class="handoff-score-line">SCORE: <strong id="handoff-p1-score">0</strong></div>
+          </div>
+        </div>
+        <div class="handoff-note">Phone Player 2 ko do! Ab uski baari hai 😈</div>
+        <button id="btn-pass-to-p2" class="pill-btn btn-yellow btn-modal handoff-pass-btn" type="button">
+          <span class="btn-script">📱 PASS PHONE TO PLAYER 2</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 1v1 PvP Results Overlay (Pass & Play + Split-Screen) -->
+    <div id="overlay-pvp-result" class="overlay hidden">
+      <div class="gameover-panel pvp-result-panel">
+        <div id="pvp-mode-badge" class="gameover-mode-badge">📱 PASS &amp; PLAY (1V1)</div>
+        <div id="pvp-winner-title" class="gameover-title">🏆 PLAYER 1 WINS!</div>
+
+        <div class="pvp-cards-row">
+          <div id="pvp-card-1" class="pvp-player-card">
+            <div class="pvp-tag">PLAYER 1</div>
+            <img id="pvp-img-1" class="pvp-avatar" alt="Player 1" />
+            <div id="pvp-name-1" class="pvp-char-name">Shooter 1</div>
+            <div id="pvp-score-1" class="pvp-score-val">0</div>
+          </div>
+          <div id="pvp-card-2" class="pvp-player-card">
+            <div class="pvp-tag">PLAYER 2</div>
+            <img id="pvp-img-2" class="pvp-avatar" alt="Player 2" />
+            <div id="pvp-name-2" class="pvp-char-name">Shooter 2</div>
+            <div id="pvp-score-2" class="pvp-score-val">0</div>
+          </div>
+        </div>
+
+        <img id="pvp-meme-img" class="pvp-meme-img hidden" src="./assets/memes/kurama_meme.jpg" alt="Kurama reaction" />
+
+        <div id="pvp-roast-box" class="pvp-roast-box">Skill issue detected 💀</div>
+
+        <button id="btn-pvp-rematch" class="pill-btn btn-yellow btn-modal" type="button">
+          <span class="play-tri">▶</span>
+          <span class="btn-script">REMATCH</span>
+        </button>
+
+        <div class="gameover-secondary-row">
+          <button id="btn-pvp-change-mode" class="pill-btn btn-black btn-modal-half" type="button">
+            <span class="home-ico">🎮</span>
+            <span class="btn-script">CHANGE MODE</span>
+          </button>
+          <button id="btn-pvp-menu" class="pill-btn btn-black btn-modal-half" type="button">
+            <span class="home-ico">🏠</span>
+            <span class="btn-script">MAIN MENU</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="overlay-settings" class="overlay hidden">
+      <div class="settings-panel">
+        <div class="scoreboard-header">
+          <div class="scoreboard-title">⚙️ SETTINGS</div>
+          <button id="btn-settings-close" class="back-circle-btn" type="button" aria-label="Close Settings">&times;</button>
+        </div>
+        <div class="settings-section-label">BACKGROUND THEME</div>
+        <div id="bg-options-list" class="bg-options-list"></div>
+        <div class="settings-section-label">BED &amp; CHARPAI SKIN</div>
+        <div id="bed-options-list" class="bg-options-list"></div>
+      </div>
+    </div>
+
+    <!-- Permanent Shooter Scoreboard Overlay -->
+    <div id="overlay-scoreboard" class="overlay hidden">
+      <div class="scoreboard-panel">
+        <div class="scoreboard-header">
+          <div class="scoreboard-title">🏆 SHOOTER SCOREBOARD</div>
+          <button id="btn-scoreboard-close" class="back-circle-btn" type="button" aria-label="Close Scoreboard">&times;</button>
+        </div>
+        <div class="scoreboard-sub">All-time permanent stats (never resets)</div>
+        <div id="scoreboard-list" class="scoreboard-list"></div>
+      </div>
+    </div>
+
+    <!-- Dev-Only Aura Farmer Gate Modal -->
+    <div id="overlay-dev-gate" class="overlay hidden">
+      <div id="dev-gate-panel" class="gameover-panel dev-gate-panel">
+        <button id="btn-dev-secret" class="dev-secret-btn" type="button" aria-label="Secret Dev Unlock"></button>
+        <div id="dev-gate-title" class="dev-gate-title">THIS IS THE DEV'S SHOOTER (DEV ONLY)</div>
+        <div class="dev-gate-img-wrap">
+          <img id="dev-gate-img" class="dev-gate-img" src="./assets/memes/are_u_sure.jpg" alt="Are U Sure About That" />
+        </div>
+        <div class="dev-gate-actions">
+          <button id="btn-dev-yes" class="pill-btn btn-black btn-modal" type="button">
+            <span class="btn-script">Yes, I am Dev</span>
+          </button>
+          <button id="btn-dev-no" class="pill-btn btn-yellow btn-modal" type="button">
+            <span class="btn-script">No, sorry I am not</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>

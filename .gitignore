@@ -1,0 +1,12 @@
+node_modules/
+dist/
+backups/
+.idea/
+*.log
+MuthMonsters.apk
+Muth-Monsters-PWA.zip
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
